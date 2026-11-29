@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Fraunces, Source_Sans_3 } from "next/font/google";
 import "./globals.css";
+import { GoogleAnalytics } from "@/components/google-analytics";
 import { SiteJsonLd } from "@/components/site-json-ld";
 import { SiteShell } from "@/components/site-shell";
 
@@ -48,6 +49,7 @@ export default function RootLayout({
         <SiteJsonLd />
         <SiteShell>{children}</SiteShell>
       </body>
+      <GoogleAnalytics />
     </html>
   );
 }
