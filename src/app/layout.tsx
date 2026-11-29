@@ -44,12 +44,12 @@ export default function RootLayout({
     <html lang="en" className={`${fraunces.variable} ${sourceSans.variable} antialiased`} suppressHydrationWarning>
       <head>
         <meta name="theme-color" content="#0a0a0f" />
+        <GoogleAnalytics />
       </head>
       <body>
         <SiteJsonLd />
         <SiteShell>{children}</SiteShell>
       </body>
-      <GoogleAnalytics />
     </html>
   );
 }
