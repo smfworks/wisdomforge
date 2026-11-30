@@ -1,8 +1,8 @@
 import { JsonLd } from "@/components/json-ld";
-import { ORG_NAME, ORG_SAME_AS, SITE_NAME, SITE_ORIGIN, SITE_UPDATED } from "@/lib/site";
+import { SITE_NAME, SITE_ORIGIN } from "@/lib/site";
 
 const description =
-  "A parent-operated academy for education in the age of AI. Four age bands, every subject, responsible autonomous AI use woven through the sitting.";
+  "WisdomForge is a parent-operated mobile education enhancement tool. Ten subjects, four ages. Parents prompt the lesson with AI assistance. The parent is the teacher.";
 
 export const siteJsonLd = {
   "@context": "https://schema.org",
@@ -10,12 +10,8 @@ export const siteJsonLd = {
     {
       "@type": "Organization",
       "@id": `${SITE_ORIGIN}/#organization`,
-      name: ORG_NAME,
+      name: SITE_NAME,
       url: SITE_ORIGIN,
-      sameAs: [...ORG_SAME_AS],
-      email: "michael@smfworks.com",
-      description: `${ORG_NAME} publishes ${SITE_NAME}, a parent-operated academy for education in the age of AI.`,
-      founder: { "@id": `${SITE_ORIGIN}/#founder` },
     },
     {
       "@type": "WebSite",
@@ -24,26 +20,6 @@ export const siteJsonLd = {
       url: SITE_ORIGIN,
       description,
       publisher: { "@id": `${SITE_ORIGIN}/#organization` },
-      inLanguage: "en",
-    },
-    {
-      "@type": "WebPage",
-      "@id": `${SITE_ORIGIN}/#webpage`,
-      url: SITE_ORIGIN,
-      name: `${SITE_NAME} — Education in the Age of AI`,
-      description,
-      isPartOf: { "@id": `${SITE_ORIGIN}/#website` },
-      about: { "@id": `${SITE_ORIGIN}/#organization` },
-      dateModified: SITE_UPDATED,
-      inLanguage: "en",
-    },
-    {
-      "@type": "Person",
-      "@id": `${SITE_ORIGIN}/#founder`,
-      name: "Michael Gannotti",
-      jobTitle: "Principal AI Solutions Engineer",
-      url: `${SITE_ORIGIN}/about`,
-      email: "mailto:michael@smfworks.com",
     },
   ],
 };

@@ -6,20 +6,10 @@ import { useState } from "react";
 import { cn } from "@/lib/utils";
 
 const links = [
-  { href: "/start", label: "Start a lesson" },
-  { href: "/subjects", label: "Subjects" },
-  { href: "/books", label: "Books" },
-  { href: "/about", label: "About" },
-  { href: "/support", label: "Support Us" },
-] as const;
-
-const moreLinks = [
-  { href: "/parents", label: "For parents" },
-  { href: "/demos", label: "Demos" },
-  { href: "/method", label: "The method" },
-  { href: "/hermes", label: "Hermes" },
-  { href: "/library", label: "Lessons" },
-  { href: "/progress", label: "This device" },
+  { href: "/", label: "WisdomForge", external: false },
+  { href: "https://smfworks.com", label: "SMF Works", external: true },
+  { href: "https://www.smfclearinghouse.com", label: "SMF Clearinghouse", external: true },
+  { href: "https://agentshootout.com", label: "AI Shootout", external: true },
 ] as const;
 
 function MenuIcon() {
@@ -41,6 +31,34 @@ function XIcon() {
   );
 }
 
+function NavLink({
+  href,
+  label,
+  external,
+  className,
+  onClick,
+}: {
+  href: string;
+  label: string;
+  external: boolean;
+  className: string;
+  onClick?: () => void;
+}) {
+  if (external) {
+    return (
+      <a href={href} className={className} target="_blank" rel="noopener noreferrer" onClick={onClick}>
+        {label}
+      </a>
+    );
+  }
+
+  return (
+    <Link href={href} className={className} onClick={onClick}>
+      {label}
+    </Link>
+  );
+}
+
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
@@ -57,26 +75,20 @@ export function SiteHeader() {
 
         <nav className="hidden items-center gap-1 lg:flex">
           {links.map((l) => (
-            <Link
+            <NavLink
               key={l.href}
               href={l.href}
+              label={l.label}
+              external={l.external}
               className={cn(
                 "rounded-md px-3 py-2 text-sm text-muted transition-colors duration-150 hover:text-fg",
-                pathname === l.href && "text-fg",
+                !l.external && pathname === l.href && "text-fg",
               )}
-            >
-              {l.label}
-            </Link>
+            />
           ))}
         </nav>
 
         <div className="flex items-center gap-2">
-          <Link
-            href="/start"
-            className="hidden min-h-10 items-center rounded-md bg-accent px-3 text-sm font-medium text-accent-fg sm:inline-flex"
-          >
-            Choose an age
-          </Link>
           <button
             type="button"
             className="inline-flex size-11 items-center justify-center rounded-md text-fg lg:hidden"
@@ -93,24 +105,14 @@ export function SiteHeader() {
         <nav className="border-t border-border px-4 py-3 lg:hidden">
           <div className="mx-auto flex max-w-6xl flex-col">
             {links.map((l) => (
-              <Link
+              <NavLink
                 key={l.href}
                 href={l.href}
+                label={l.label}
+                external={l.external}
                 className="flex min-h-11 items-center text-base text-fg"
                 onClick={() => setOpen(false)}
-              >
-                {l.label}
-              </Link>
-            ))}
-            {moreLinks.map((l) => (
-              <Link
-                key={l.href}
-                href={l.href}
-                className="flex min-h-11 items-center text-base text-fg"
-                onClick={() => setOpen(false)}
-              >
-                {l.label}
-              </Link>
+              />
             ))}
           </div>
         </nav>
