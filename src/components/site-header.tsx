@@ -64,16 +64,20 @@ export function SiteHeader() {
   const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-bg/92 backdrop-blur-sm">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
-        <Link href="/" className="flex min-h-11 items-center gap-2.5" onClick={() => setOpen(false)}>
-          <span className="flex size-8 items-end justify-center rounded-sm bg-raised pb-1 shadow-[var(--shadow-border)]" aria-hidden>
-            <span className="block h-3 w-5 rounded-sm bg-accent" />
+    <header className="sticky top-0 z-40 border-b border-accent bg-surface">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-2 sm:px-8 lg:px-10">
+        <Link
+          href="/"
+          className="group flex min-h-11 items-center gap-2.5 rounded-[2px] text-fg transition-colors duration-150 hover:text-accent focus-visible:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          onClick={() => setOpen(false)}
+        >
+          <span className="flex size-7 items-end justify-center rounded-[2px] border border-border bg-raised pb-1" aria-hidden>
+            <span className="block h-2.5 w-4 rounded-[1px] bg-accent" />
           </span>
-          <span className="font-display text-lg tracking-tight text-fg">WisdomForge</span>
+          <span className="font-display text-lg font-medium tracking-[-0.015em] text-fg transition-colors duration-150 group-hover:text-accent group-focus-visible:text-accent">WisdomForge</span>
         </Link>
 
-        <nav className="hidden items-center gap-1 lg:flex">
+        <nav className="hidden items-center gap-2 lg:flex">
           {links.map((l) => (
             <NavLink
               key={l.href}
@@ -81,8 +85,8 @@ export function SiteHeader() {
               label={l.label}
               external={l.external}
               className={cn(
-                "rounded-md px-3 py-2 text-sm text-muted transition-colors duration-150 hover:text-fg",
-                !l.external && pathname === l.href && "text-fg",
+                "inline-flex min-h-11 items-center rounded-[2px] px-3 font-sans text-[13px] tracking-[0.01em] transition-colors duration-150 hover:text-accent focus-visible:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+                l.external ? "text-teal" : pathname === l.href ? "text-fg" : "text-muted",
               )}
             />
           ))}
@@ -91,7 +95,7 @@ export function SiteHeader() {
         <div className="flex items-center gap-2">
           <button
             type="button"
-            className="inline-flex size-11 items-center justify-center rounded-md text-fg lg:hidden"
+            className="inline-flex size-11 items-center justify-center rounded-[2px] text-fg transition-colors duration-150 hover:text-accent focus-visible:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent lg:hidden"
             aria-expanded={open}
             aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpen((v) => !v)}
@@ -102,15 +106,18 @@ export function SiteHeader() {
       </div>
 
       {open ? (
-        <nav className="border-t border-border px-4 py-3 lg:hidden">
-          <div className="mx-auto flex max-w-6xl flex-col">
+        <nav className="border-t border-border bg-surface px-5 py-3 sm:px-8 lg:hidden">
+          <div className="mx-auto flex max-w-7xl flex-col">
             {links.map((l) => (
               <NavLink
                 key={l.href}
                 href={l.href}
                 label={l.label}
                 external={l.external}
-                className="flex min-h-11 items-center text-base text-fg"
+                className={cn(
+                  "flex min-h-11 items-center rounded-[2px] font-sans text-sm transition-colors duration-150 hover:text-accent focus-visible:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+                  l.external ? "text-teal" : "text-fg",
+                )}
                 onClick={() => setOpen(false)}
               />
             ))}
