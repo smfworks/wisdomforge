@@ -1,5 +1,11 @@
 import { JsonLd } from "@/components/json-ld";
-import { CONTACT_EMAIL, SITE_DEFINITION, SITE_NAME, SITE_ORIGIN } from "@/lib/site";
+import {
+  CONTACT_EMAIL,
+  FAQ_ITEMS,
+  SITE_DEFINITION,
+  SITE_NAME,
+  SITE_ORIGIN,
+} from "@/lib/site";
 
 export const siteJsonLd = {
   "@context": "https://schema.org",
@@ -22,6 +28,19 @@ export const siteJsonLd = {
       name: SITE_NAME,
       url: `${SITE_ORIGIN}/`,
       publisher: { "@id": `${SITE_ORIGIN}/#organization` },
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${SITE_ORIGIN}/#faq`,
+      url: `${SITE_ORIGIN}/`,
+      mainEntity: FAQ_ITEMS.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.answer,
+        },
+      })),
     },
   ],
 };
