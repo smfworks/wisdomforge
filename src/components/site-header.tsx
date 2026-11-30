@@ -7,7 +7,9 @@ import { cn } from "@/lib/utils";
 const externalLinks = [
   { href: "https://smfworks.com", label: "SMF Works" },
   { href: "https://www.smfclearinghouse.com", label: "SMF Clearinghouse" },
-  { href: "https://agentshootout.com", label: "AI Shootout" },
+  { href: "https://agentshootout.com", label: "Agent Shootout" },
+  { href: "https://github.com/smfworks", label: "GitHub" },
+  { href: "https://x.com/MichaelGannotti", label: "X" },
 ] as const;
 
 function MenuIcon() {
