@@ -17,11 +17,13 @@ const sourceSans = Source_Sans_3({
   weight: ["400", "500", "600"],
 });
 
+const description =
+  "WisdomForge is a parent-operated mobile education enhancement tool. Ten subjects, four ages. Parents prompt the lesson with AI assistance. The parent is the teacher.";
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://smfwisdomforge.com"),
-  title: "WisdomForge — Education in the Age of AI",
-  description:
-    "A parent-operated academy for education in the age of AI. Four age bands, every subject, responsible autonomous AI use woven through the sitting.",
+  title: "WisdomForge — Mobile Education in the Age of AI",
+  description,
   alternates: {
     canonical: "./",
   },
@@ -29,8 +31,8 @@ export const metadata: Metadata = {
     type: "website",
     url: "./",
     siteName: "WisdomForge",
-    title: "WisdomForge",
-    description: "A parent-operated academy for the age of AI.",
+    title: "WisdomForge — Mobile Education in the Age of AI",
+    description,
     images: ["/images/wisdomforge-hero.png"],
   },
 };
