@@ -1,0 +1,7 @@
+# SMF WisdomForge
+> SMF WisdomForge is a parent-operated education project from SMF Works: ten subjects for four age groups, from age 5 to adult, where the parent teaches and AI assists. Mobile apps are coming soon.
+
+- Site: https://smfwisdomforge.com/
+- Privacy: https://smfwisdomforge.com/privacy
+- Part of SMF Works: https://smfworks.com/
+- Contact: michael@smfworks.com

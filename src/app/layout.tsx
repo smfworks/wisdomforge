@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Fraunces, Source_Sans_3, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 import { GoogleAnalytics } from "@/components/google-analytics";
+import { SITE_DEFINITION, SITE_ORIGIN, SITE_TITLE } from "@/lib/site";
 import { SiteJsonLd } from "@/components/site-json-ld";
 import { SiteShell } from "@/components/site-shell";
 
@@ -23,12 +24,11 @@ const sourceSans = Source_Sans_3({
   weight: ["400", "500", "600"],
 });
 
-const description =
-  "WisdomForge is a parent-operated mobile education enhancement tool. Ten subjects, four ages. Parents prompt the lesson with AI assistance. The parent is the teacher.";
+const description = SITE_DEFINITION;
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://smfwisdomforge.com"),
-  title: "WisdomForge — Mobile Education in the Age of AI",
+  metadataBase: new URL(SITE_ORIGIN),
+  title: { absolute: SITE_TITLE },
   description,
   alternates: {
     canonical: "./",
@@ -36,8 +36,8 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: "./",
-    siteName: "WisdomForge",
-    title: "WisdomForge — Mobile Education in the Age of AI",
+    siteName: "SMF WisdomForge",
+    title: SITE_TITLE,
     description,
     images: ["/images/wisdomforge-hero.png"],
   },

@@ -18,6 +18,8 @@ const legacyPrefixes = [
   "/bonaventure",
   "/clare-of-assisi",
   "/therese-of-lisieux",
+  "/downloads",
+  "/audio",
 ] as const;
 
 const nextConfig: NextConfig = {

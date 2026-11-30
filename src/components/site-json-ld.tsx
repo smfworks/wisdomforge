@@ -1,8 +1,5 @@
 import { JsonLd } from "@/components/json-ld";
-import { SITE_NAME, SITE_ORIGIN } from "@/lib/site";
-
-const description =
-  "WisdomForge is a parent-operated mobile education enhancement tool. Ten subjects, four ages. Parents prompt the lesson with AI assistance. The parent is the teacher.";
+import { CONTACT_EMAIL, SITE_DEFINITION, SITE_NAME, SITE_ORIGIN } from "@/lib/site";
 
 export const siteJsonLd = {
   "@context": "https://schema.org",
@@ -11,14 +8,19 @@ export const siteJsonLd = {
       "@type": "Organization",
       "@id": `${SITE_ORIGIN}/#organization`,
       name: SITE_NAME,
-      url: SITE_ORIGIN,
+      alternateName: "WisdomForge",
+      url: `${SITE_ORIGIN}/`,
+      logo: `${SITE_ORIGIN}/images/wisdomforge-hero.png`,
+      description: SITE_DEFINITION,
+      parentOrganization: { "@id": "https://smfworks.com/#organization" },
+      email: CONTACT_EMAIL,
+      sameAs: ["https://github.com/smfworks/wisdomforge"],
     },
     {
       "@type": "WebSite",
       "@id": `${SITE_ORIGIN}/#website`,
       name: SITE_NAME,
-      url: SITE_ORIGIN,
-      description,
+      url: `${SITE_ORIGIN}/`,
       publisher: { "@id": `${SITE_ORIGIN}/#organization` },
     },
   ],

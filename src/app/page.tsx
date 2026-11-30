@@ -1,3 +1,5 @@
+import { SITE_DEFINITION } from "@/lib/site";
+
 export default function Home() {
   return (
     <main className="bg-bg">
@@ -28,11 +30,8 @@ export default function Home() {
               aria-hidden="true"
               className="study-rule reveal-rule my-7 h-px w-20 sm:my-8 sm:w-24"
             />
-            <p className="study-prose reveal-prose max-w-[38ch] font-serif text-[1.0625rem] leading-[1.78] font-normal tracking-[0.004em] text-fg/95 sm:text-[1.1875rem] sm:leading-[1.74] xl:text-[1.28125rem] xl:leading-[1.72]">
-              WisdomForge is a parent-operated mobile education enhancement tool. Ten subjects, four ages. Parents prompt the lesson with AI assistance. The parent is the teacher.
-            </p>
-            <p className="study-prose mt-6 font-serif text-[0.95rem] leading-snug tracking-[0.04em] text-accent sm:mt-7 sm:text-[1.05rem]">
-              Mobile apps coming soon!
+            <p className="study-prose reveal-prose font-serif text-[1.0625rem] leading-[1.78] font-normal tracking-[0.004em] text-fg/95 sm:text-[1.1875rem] sm:leading-[1.74] xl:text-[1.28125rem] xl:leading-[1.72]">
+              {SITE_DEFINITION}
             </p>
           </div>
         </div>
